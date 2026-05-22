@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum Copa 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verde: '#009C3B',
+                        amarelo: '#FFDF00',
+                        azul: '#002776',
+                        laranja: '#FF6600',
+                        cinza: '#CCCCCC',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .figurinha-tem { @apply bg-gradient-to-b from-amarelo to-verde border-azul; }
+            .figurinha-falta { @apply bg-cinza border-gray-400; }
+            .figurinha-troca { @apply bg-laranja border-orange-700; }
+            .pagina { @apply hidden w-full min-h-screen p-5 font-sans; }
+            .ativa { @apply block; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+<!-- ==========================================
+     TELA 1 - TELA INICIAL (Título Único Aqui)
+     Personagens: Frente para tela, ela direita, ele esquerda
+========================================== -->
+<div id="tela1" class="pagina ativa bg-gradient-to-b from-verde/20 to-amarelo/20 text-center">
+    <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-verde mb-6 drop-shadow-lg">Álbum Copa 2026 - Gerenciador</h1>
+    
+    <div class="flex justify-center items-center gap-4 mb-8">
+        <div class="text-center">
+            <div class="w-24 h-32 bg-verde rounded-full flex items-center justify-center text-white text-4xl mb-2">👦🏻</div>
+        </div>
+        <div class="text-center">
+            <div class="w-24 h-32 bg-amarelo rounded-full flex items-center justify-center text-verde text-4xl mb-2">👧🏽</div>
+        </div>
+    </div>
+
+    <div class="bg-white/80 p-4 rounded-xl shadow-md max-w-md mx-auto mb-8">
+        <p class="text-gray-700 italic">— Olha só! Aqui a gente controla todas as nossas figurinhas!</p>
+        <p class="text-gray-700 italic mt-2">— Que legal! Agora nunca mais a gente esquece o que já tem ou o que precisa.</p>
+    </div>
+
+    <button onclick="irPara('tela2')" class="bg-verde text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:scale-105 transition-all">
+        Começar <i class="fa fa-arrow-right ml-2"></i>
+    </button>
+</div>
+
+<!-- ==========================================
+     TELA 2 - SEÇÕES DO ÁLBUM
+     Personagens: Perfil, olhando lista, ele dedo levantado
+========================================== -->
+<div id="tela2" class="pagina bg-white">
+    <h2 class="text-2xl font-bold text-center text-verde mb-6">Escolha a Seção</h2>
+
+    <div class="flex justify-start items-center ml-10 mb-6">
+        <div class="flex items-center gap-2">
+            <div class="text-center">
+                <div class="w-16 h-20 bg-verde rounded-full flex items-center justify-center text-white text-2xl">👦🏻☝️</div>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-20 bg-amarelo rounded-full flex items-center justify-center text-verde text-2xl">👧🏽</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+        <button onclick="irParaSecao('bandeiras')" class="bg-blue-100 hover:bg-blue-200 p-4 rounded-xl shadow text-left">
+            <i class="fa fa-flag text-azul text-xl mr-2"></i> Bandeiras <span class="text-xs text-gray-600 block">20 fig</span>
+        </button>
+        <button onclick="irParaSecao('sedes')" class="bg-green-100 hover:bg-green-200 p-4 rounded-xl shadow text-left">
+            <i class="fa fa-map-marker text-verde text-xl mr-2"></i> Sedes <span class="text-xs text-gray-600 block">16 fig</span>
+        </button>
+        <button onclick="irParaSecao('grupos')" class="bg-yellow-100 hover:bg-yellow-200 p-4 rounded-xl shadow text-left">
+            <i class="fa fa-users text-amarelo text-xl mr-2"></i> Grupos <span class="text-xs text-gray-600 block">48 fig</span>
+        </button>
+        <button onclick="irParaSecao('jogadores')" class="bg-orange-100 hover:bg-orange-200 p-4 rounded-xl shadow text-left">
+            <i class="fa fa-futbol-o text-laranja text-xl mr-2"></i> Jogadores <span class="text-xs text-gray-600 block">384 fig</span>
+        </button>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl shadow-md max-w-md mx-auto mb-6">
+        <p class="text-gray-700 italic">— Primeiro escolhemos qual parte do álbum queremos ver.</p>
+        <p class="text-gray-700 italic mt-2">— Vamos ver os jogadores primeiro? É a parte mais divertida!</p>
+    </div>
+
+    <div class="text-center">
+        <button onclick="irPara('tela1')" class="bg-gray-500 text-white px-6 py-2 rounded-full hover:bg-gray-600 transition-all">
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+        </button>
+        <button onclick="irPara('tela4')" class="bg-azul text-white px-6 py-2 rounded-full hover:bg-azul/80 transition-all ml-2">
+            Minha Coleção <i class="fa fa-book ml-2"></i>
+        </button>
+    </div>
+</div>
+
+<!-- ==========================================
+     TELA 3 - VISUALIZAÇÃO DAS FIGURINHAS
+     Personagens: Agachados, inclinados, ela segura celular
+========================================== -->
+<div id="tela3" class="pagina bg-gray-50">
+    <div class="flex justify-between items-center mb-4">
+        <button onclick="irPara('tela2')" class="text-verde font-semibold"><i class="fa fa-arrow-left"></i> Voltar</button>
+        <h2 id="titulo-secao" class="text-xl font-bold text-verde text-center flex-1"></h2>
+        <div></div>
+    </div>
+
+    <div class="flex justify-center items-end gap-3 mb-4">
+        <div class="text-center">
+            <div class="w-14 h-18 bg-verde rounded-t-full flex items-end justify-center text-white text-2xl">👦🏻👇</div>
+        </div>
+        <div class="text-center">
+            <div class="w-14 h-18 bg-amarelo rounded-t-full flex items-end justify-center text-verde text-2xl">📱👧🏽</div>
+        </div>
+    </div>
+
+    <div class="bg-white p-3 rounded-xl shadow mb-4 text-center">
+        <span class="text-sm font-medium text-gray-600">Progresso: <span id="contador-secao">0/0</span></span>
+    </div>
+
+    <div id="grade-figurinhas" class="grid grid-cols-5 gap-2 mb-6 max-w-md mx-auto"></div>
+
+    <div class="bg-white/80 p-4 rounded-xl shadow-md max-w-md mx-auto mb-4">
+        <p class="text-gray-700 italic">— Olha essa daqui, ainda não tenho! Ela está cinzenta, vê?</p>
+        <p class="text-gray-700 italic mt-2">— É só tocar nela para marcar que já tem quando conseguir!</p>
+    </div>
+</div>
+
+<!-- ==========================================
+     TELA 4 - MARCAR OPÇÕES & RESUMO
+     Personagens: Sentados frente a frente
+========================================== -->
+<div id="tela4" class="pagina bg-white">
+    <h2 class="text-2xl font-bold text-center text-verde mb-6">📊 Minha Coleção</h2>
+
+    <div class="flex justify-center items-center gap-6 mb-8">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-verde rounded-full flex items-center justify-center text-white text-3xl mb-2">👦🏻🤔</div>
+        </div>
+        <div class="text-center">
+            <div class="w-20 h-20 bg-amarelo rounded-full flex items-center justify-center text-verde text-3xl mb-2">👧🏽😊</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8 text-center">
+        <div class="p-4 rounded-xl bg-green-100 shadow">
+            <span class="block text-2xl font-bold text-verde" id="total-tem">0</span>
+            <span class="text-sm">✅ Já Tenho</span>
+        </div>
+        <div class="p-4 rounded-xl bg-gray-200 shadow">
+            <span class="block text-2xl font-bold text-gray-700" id="total-falta">0</span>
+            <span class="text-sm">❌ Falta</span>
+        </div>
+        <div class="p-4 rounded-xl bg-orange-100 shadow">
+            <span class="block text-2xl font-bold text-laranja" id="total-troca">0</span>
+            <span class="text-sm">🔄 Trocar</span>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl shadow-md max-w-md mx-auto mb-8">
+        <p class="text-gray-700 italic">— E se eu tiver repetida? Como eu faço?</p>
+        <p class="text-gray-700 italic mt-2">— É só escolher "Preciso Trocar"! Assim você lembra quais quer dar para os amigos.</p>
+    </div>
+
+    <div class="bg-blue-50 p-4 rounded-xl shadow-md max-w-md mx-auto mb-8">
+        <p class="text-gray-700 italic">— Nossa! Já tenho mais de 100 figurinhas! Estou quase lá.</p>
+        <p class="text-gray-700 italic mt-2">— Falta pouquinho! Agora é só trocar com os amigos para completar tudo.</p>
+    </div>
+
+    <div class="text-center">
+        <button onclick="irPara('tela2')" class="bg-verde text-white px-6 py-2 rounded-full hover:bg-verde/80 transition-all">
+            <i class="fa fa-arrow-left mr-2"></i> Voltar ao Álbum
+        </button>
+    </div>
+</div>
+
+<!-- ==========================================
+     TELA 5 - LISTA DE TROCAS
+     Personagens: Sentados pernas cruzadas, inclinados um ao outro
+========================================== -->
+<div id="tela5" class="pagina bg-yellow-50">
+    <h2 class="text-2xl font-bold text-center text-verde mb-6">🤝 Lista de Trocas</h2>
+
+    <div class="flex justify-center items-center gap-3 mb-6">
+        <div class="text-center">
+            <div class="w-16 h-20 bg-verde rounded-lg flex items-center justify-center text-white text-2xl">👦🏻🗒️</div>
+        </div>
+        <div class="text-center">
+            <div class="w-16 h-20 bg-amarelo rounded-lg flex items-center justify-center text-verde text-2xl">👧🏽🖍️</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+        <div class="bg-orange-100 p-3 rounded-xl shadow">
+            <h3 class="font-bold text-laranja mb-2 text-center">🔄 Tenho para Dar</h3>
+            <ul id="lista-troca" class="text-sm list-disc pl-4 text-gray-700 max-h-40 overflow-y-auto">
+                <li class="italic text-gray-500">Nenhuma figurinha marcada</li>
+            </ul>
+        </div>
+        <div class="bg-gray-200 p-3 rounded-xl shadow">
+            <h3 class="font-bold text-gray-700 mb-2 text-center">❌ Preciso Receber</h3>
+            <ul id="lista-falta" class="text-sm list-disc pl-4 text-gray-700 max-h-40 overflow-y-auto">
+                <li class="italic text-gray-500">Nenhuma figurinha marcada</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white/80 p-4 rounded-xl shadow-md max-w-md mx-auto mb-6">
+        <p class="text-gray-700 italic">— Anotei todas que eu tenho repetidas: tenho 3 da Bandeira do Brasil!</p>
+        <p class="text-gray-700 italic mt-2">— E eu preciso justamente da Bandeira da Espanha! Vamos trocar?</p>
+    </div>
+
+    <div class="text-center">
+        <button onclick="irPara('tela4')" class="bg-verde text-white px-6 py-2 rounded-full hover:bg-verde/80 transition-all">
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+        </button>
+    </div>
+</div>
+
+<!-- ==========================================
+     TELA 6 - BUSCA
+     Personagens: Ele segura celular alto, ela surpresa
+========================================== -->
+<div id="tela6" class="pagina bg-white">
+    <h2 class="text-2xl font-bold text-center text-verde mb-6">🔎 Buscar Figurinha</h2>
+
+    <div class="flex justify-center items-center gap-4 mb-6">
+        <div class="text-center">
+            <div class="w-16 h-20 bg-verde rounded-lg flex items-center justify-center text-white text-2xl">👦🏻📱⬆️</div>
+        </div>
+        <div class="text-center">
+            <div class="w-16 h-20 bg-amarelo rounded-lg flex items-center justify-center text-verde text-2xl">😲👧🏽</div>
+        </div>
+    </div>
+
+    <div class="max-w-md mx-auto mb-8">
+        <input type="text" id="campo-busca" placeholder="Digite nome, país ou número..." 
+               class="w-full p-3 border-2 border
